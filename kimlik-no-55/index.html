@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KİMLİK NO: 55</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ========== INTRO SCREEN ========== -->
+  <div id="intro">
+    <div class="intro-static">
+      <div class="intro-case-no">DOSYA REF: KN-055 — GİZLİ</div>
+      <div class="intro-title">KİMLİK NO: 55</div>
+      <div class="intro-sub">BİR GİZEM OYUNU</div>
+    </div>
+    <div class="intro-desc">
+      Gözlerin açılıyor.<br />
+      Neredesin? Kim olduğunu bilmiyorsun.<br />
+      Cebinde yalnızca bir kağıt var:<br />
+      <span class="red">"KİMLİK NO: 55"</span><br /><br />
+      Gerçeği bul. Ya da bul-du-ğu-nu san.
+    </div>
+    <button class="intro-btn" id="startBtn">UYAN</button>
+  </div>
+
+  <!-- ========== GAME SCREEN ========== -->
+  <div id="game">
+
+    <!-- LEFT: Case File Panel -->
+    <div id="casePanel">
+      <div class="case-header">
+        <div class="case-stamp">GİZLİ DOSYA</div>
+        <div class="case-title">KİMLİK NO: 55</div>
+        <div class="case-no-display">■ AKTİF SORUŞTURMA</div>
+      </div>
+      <div class="section-label">HAFIZA PARÇALARI</div>
+      <div id="memoriesList">
+        <div class="memories-placeholder">Henüz hiçbir şey<br />hatırlamıyorsun.</div>
+      </div>
+      <div class="identity-section">
+        <div class="id-label">KİMLİK İPUÇLARI</div>
+        <div class="clue-bars">
+          <div class="clue-bar-row">
+            <div class="clue-bar-label">Geçmiş</div>
+            <div class="clue-bar-track"><div class="clue-bar-fill" id="bar-gecmis" data-color="#8b1a1a"></div></div>
+            <div class="clue-bar-val" id="val-gecmis">0%</div>
+          </div>
+          <div class="clue-bar-row">
+            <div class="clue-bar-label">Kimlik</div>
+            <div class="clue-bar-track"><div class="clue-bar-fill" id="bar-kimlik" data-color="#d4a853"></div></div>
+            <div class="clue-bar-val" id="val-kimlik">0%</div>
+          </div>
+          <div class="clue-bar-row">
+            <div class="clue-bar-label">Suç</div>
+            <div class="clue-bar-track"><div class="clue-bar-fill" id="bar-suc" data-color="#1a4a2a"></div></div>
+            <div class="clue-bar-val" id="val-suc">0%</div>
+          </div>
+          <div class="clue-bar-row">
+            <div class="clue-bar-label">Tehlike</div>
+            <div class="clue-bar-track"><div class="clue-bar-fill" id="bar-tehlike" data-color="#1a2b4a"></div></div>
+            <div class="clue-bar-val" id="val-tehlike">0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER: Dialogue Area -->
+    <div id="mainArea">
+      <div id="locationBar">
+        <div class="location-name">KONUM: <span id="locationName">Bilinmiyor</span></div>
+        <div class="day-counter" id="dayCounter">GÜN 1 — SAAT: 06:00</div>
+      </div>
+      <div id="dialogueArea"></div>
+      <div id="choicesArea">
+        <div class="choice-hint">— SEÇENEKLER —</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Locations Panel -->
+    <div id="locationPanel">
+      <div class="loc-header">
+        <div class="loc-title">MEKANLAR</div>
+      </div>
+      <div class="loc-list" id="locList"></div>
+      <div class="clue-count-display">
+        <div class="clue-count-num" id="clueCount">0</div>
+        <div class="clue-count-label">İPUCU TOPLANDI</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========== ENDING SCREEN ========== -->
+  <div id="endingScreen">
+    <div class="ending-stamp" id="endingStamp">DOSYA KAPANDI</div>
+    <div class="ending-title" id="endingTitle">Son</div>
+    <div class="ending-text" id="endingText"></div>
+    <div class="ending-stats">
+      <div class="ending-stat">
+        <span class="ending-stat-num" id="endClues">0</span>
+        <div class="ending-stat-label">İPUCU</div>
+      </div>
+      <div class="ending-stat">
+        <span class="ending-stat-num" id="endMems">0</span>
+        <div class="ending-stat-label">HAFIZA</div>
+      </div>
+      <div class="ending-stat">
+        <span class="ending-stat-num" id="endChoices">0</span>
+        <div class="ending-stat-label">KARAR</div>
+      </div>
+    </div>
+    <button class="ending-btn" id="restartBtn">YENİDEN BAŞLA</button>
+  </div>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="data/locations.js"></script>
+  <script src="data/scenes.js"></script>
+  <script src="data/endings.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
